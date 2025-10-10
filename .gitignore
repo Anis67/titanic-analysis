@@ -1,0 +1,23 @@
+# Environnement virtuel
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+
+# Jupyter
+.ipynb_checkpoints
+
+# VS Code
+.vscode/
+
+# Images générées
+*.png
+
+# Données
+*.csv
+data/raw/*
+!data/raw/.gitkeep
