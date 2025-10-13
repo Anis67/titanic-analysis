@@ -65,6 +65,50 @@ def analyze_data(df):
     return df
 
 
+def advanced_analysis(df):
+    """Analyse avancée avec corrélations et insights"""
+    print("\n" + "=" * 50)
+    print("ANALYSE AVANCÉE")
+    print("=" * 50)
+    
+    # Matrice de corrélation
+    print("\n📊 Matrice de corrélation :")
+    numeric_cols = df.select_dtypes(include=[np.number]).columns
+    correlation = df[numeric_cols].corr()
+    print(correlation)
+    
+    # Visualisation de la matrice de corrélation
+    plt.figure(figsize=(10, 8))
+    sns.heatmap(correlation, annot=True, cmap='coolwarm', center=0, 
+                fmt='.2f', square=True, linewidths=1)
+    plt.title('Matrice de corrélation des variables numériques', fontsize=14, fontweight='bold')
+    plt.tight_layout()
+    plt.savefig('correlation_matrix.png', dpi=300, bbox_inches='tight')
+    print("\n✅ Matrice de corrélation sauvegardée dans 'correlation_matrix.png'")
+    plt.show()
+    
+    # Analyse croisée : Survie selon Sexe ET Classe
+    print("\n🔍 Analyse croisée : Taux de survie par Sexe et Classe :")
+    cross_analysis = df.groupby(['Sex', 'Pclass'])['Survived'].mean() * 100
+    print(cross_analysis)
+    
+    # Visualisation de l'analyse croisée
+    plt.figure(figsize=(10, 6))
+    cross_df = df.groupby(['Pclass', 'Sex'])['Survived'].mean().unstack()
+    cross_df.plot(kind='bar', color=['lightcoral', 'skyblue'])
+    plt.title('Taux de survie par Classe et Sexe', fontsize=14, fontweight='bold')
+    plt.xlabel('Classe')
+    plt.ylabel('Taux de survie')
+    plt.legend(title='Sexe')
+    plt.xticks(rotation=0)
+    plt.tight_layout()
+    plt.savefig('survival_by_class_sex.png', dpi=300, bbox_inches='tight')
+    print("✅ Graphique sauvegardé dans 'survival_by_class_sex.png'")
+    plt.show()
+    
+    return df
+
+
 def visualize_data(df):
     """Crée des visualisations des données"""
     # Style des graphiques
