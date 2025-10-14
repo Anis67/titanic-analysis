@@ -239,7 +239,7 @@ def visualize_data(df):
 
 
 if __name__ == "__main__":
-    print("🚢 === ANALYSE COMPLÈTE DU TITANIC === 🚢\n")gi
+    print("🚢 *** PROJET TITANIC - ANALYSE DES DONNÉES *** 🚢\n")
     
     # Charger et nettoyer les données
     print("📥 Chargement et nettoyage des données...")
