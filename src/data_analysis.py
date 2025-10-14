@@ -9,6 +9,7 @@ import seaborn as sns
 
 def load_and_clean_data(filepath="C:\\Users\\mugiw\\Desktop\\data_analysis_tp\\data\\raw\\titanic(4).csv"):
     """Charge et nettoie les données du Titanic"""
+    np.random.seed(42)
     df = pd.read_csv(filepath)
     
     # Nettoyage des données
