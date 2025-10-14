@@ -9,7 +9,9 @@ import seaborn as sns
 
 def load_and_clean_data(filepath="C:\\Users\\mugiw\\Desktop\\data_analysis_tp\\data\\raw\\titanic(4).csv"):
     """Charge et nettoie les données du Titanic"""
+    # Fixer la seed pour la reproductibilité
     np.random.seed(42)
+    
     df = pd.read_csv(filepath)
     
     # Nettoyage des données
@@ -110,6 +112,57 @@ def advanced_analysis(df):
     return df
 
 
+def export_to_csv(df, output_dir='results'):
+    """Exporte les statistiques de survie en CSV"""
+    import os
+    
+    # Créer le dossier results s'il n'existe pas
+    if not os.path.exists(output_dir):
+        os.makedirs(output_dir)
+        print(f"✅ Dossier '{output_dir}/' créé")
+    
+    # Statistiques de survie par catégorie
+    stats = []
+    
+    # Par sexe
+    sex_stats = df.groupby('Sex')['Survived'].agg(['mean', 'count']).reset_index()
+    sex_stats['Category'] = 'Sex'
+    sex_stats.columns = ['Value', 'Survival_Rate', 'Count', 'Category']
+    stats.append(sex_stats[['Category', 'Value', 'Survival_Rate', 'Count']])
+    
+    # Par classe
+    class_stats = df.groupby('Pclass')['Survived'].agg(['mean', 'count']).reset_index()
+    class_stats['Category'] = 'Class'
+    class_stats['Pclass'] = class_stats['Pclass'].astype(str)
+    class_stats.columns = ['Value', 'Survival_Rate', 'Count', 'Category']
+    stats.append(class_stats[['Category', 'Value', 'Survival_Rate', 'Count']])
+    
+    # Par port d'embarquement
+    embarked_stats = df.groupby('Embarked')['Survived'].agg(['mean', 'count']).reset_index()
+    embarked_stats['Category'] = 'Embarked'
+    embarked_stats.columns = ['Value', 'Survival_Rate', 'Count', 'Category']
+    stats.append(embarked_stats[['Category', 'Value', 'Survival_Rate', 'Count']])
+    
+    # Par groupe d'âge
+    age_stats = df.groupby('AgeGroup')['Survived'].agg(['mean', 'count']).reset_index()
+    age_stats['Category'] = 'AgeGroup'
+    age_stats['AgeGroup'] = age_stats['AgeGroup'].astype(str)
+    age_stats.columns = ['Value', 'Survival_Rate', 'Count', 'Category']
+    stats.append(age_stats[['Category', 'Value', 'Survival_Rate', 'Count']])
+    
+    # Combiner toutes les statistiques
+    final_stats = pd.concat(stats, ignore_index=True)
+    
+    # Sauvegarder en CSV
+    output_file = f'{output_dir}/survival_stats.csv'
+    final_stats.to_csv(output_file, index=False)
+    
+    print(f"\n✅ Statistiques exportées dans '{output_file}'")
+    print(f"📊 {len(final_stats)} lignes exportées")
+    
+    return final_stats
+
+
 def visualize_data(df):
     """Crée des visualisations des données"""
     # Style des graphiques
@@ -186,7 +239,7 @@ def visualize_data(df):
 
 
 if __name__ == "__main__":
-    print("🚢 Démarrage de l'analyse du Titanic...\n")
+    print("🚢 === ANALYSE COMPLÈTE DU TITANIC === 🚢\n")gi
     
     # Charger et nettoyer les données
     print("📥 Chargement et nettoyage des données...")
@@ -200,5 +253,13 @@ if __name__ == "__main__":
     # Création des visualisations
     print("\n📊 Création des visualisations...")
     visualize_data(df)
+    
+    # Analyse avancée
+    print("\n🔬 Analyse avancée...")
+    df = advanced_analysis(df)
+    
+    # Export des résultats en CSV
+    print("\n💾 Export des statistiques...")
+    export_to_csv(df)
     
     print("\n✅ Analyse terminée !")
